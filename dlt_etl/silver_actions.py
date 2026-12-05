@@ -3,7 +3,6 @@ from pyspark.sql.functions import col
 
 dp.create_streaming_table("silver_actions")
 
-# История по action_id. Новая версия только если меняется name.
 dp.create_auto_cdc_flow(
     target="silver_actions",
     source="bronze_actions",
